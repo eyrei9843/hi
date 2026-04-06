@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<title>Test localStorage Posts</title>
+<style>
+  body { background: black; color: #0f0; font-family: monospace; padding: 20px; }
+  textarea { width: 100%; height: 100px; background: #111; color: #0f0; }
+  .post { border: 1px solid #0f0; margin: 10px 0; padding: 5px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<h1>Test Posts</h1>
+<textarea id="input"></textarea><br />
+<button onclick="addPost()">Posten</button>
+
+<div id="posts"></div>
+
+<script>
+function loadPosts() {
+  const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+  const container = document.getElementById("posts");
+  container.innerHTML = "";
+  posts.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "post";
+    d.textContent = `[${p.time}] ${p.text}`;
+    container.appendChild(d);
+  });
+}
+
+function addPost() {
+  const input = document.getElementById("input");
+  const text = input.value.trim();
+  if (!text) return alert("Bitte Text eingeben!");
+
+  const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+  posts.unshift({ text, time: new Date().toLocaleString() });
+  localStorage.setItem("posts", JSON.stringify(posts));
+  input.value = "";
+  loadPosts();
+}
+
+loadPosts();
+</script>
+
+</body>
+</html>
